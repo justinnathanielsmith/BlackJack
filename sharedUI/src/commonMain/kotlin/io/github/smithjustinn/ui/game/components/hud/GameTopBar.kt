@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -292,6 +293,7 @@ private fun BackButton(
             shadowElevation = PokerTheme.spacing.small,
             modifier =
                 modifier
+                    .minimumInteractiveComponentSize()
                     .size(size)
                     .pokerClickable(
                         onClick = onClick,
@@ -347,6 +349,7 @@ private fun RestartButton(
             shadowElevation = PokerTheme.spacing.extraSmall,
             modifier =
                 modifier
+                    .minimumInteractiveComponentSize()
                     .size(if (compact) 40.dp else 48.dp)
                     .pokerClickable(
                         onClick = onClick,
@@ -394,6 +397,7 @@ private fun MuteButton(
             shadowElevation = PokerTheme.spacing.extraSmall,
             modifier =
                 modifier
+                    .minimumInteractiveComponentSize()
                     .size(if (compact) 40.dp else 48.dp)
                     .pokerClickable(
                         onClick = onClick,
