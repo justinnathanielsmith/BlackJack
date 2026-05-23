@@ -184,3 +184,14 @@ Deep links allowing custom seeds must strictly validate that the seed is non-neg
 
 **Remediation:**
 1. A `require(seed >= 0)` constraint was added to `GameArgs`.
+
+## 2026-02-17 - [Static Analysis Evasion via Multi-line String Literals]
+**Vulnerability:** Static Analysis Evasion / False Positives
+**Severity:** LOW
+**Component:** `shared/data` / `LeaderboardDao`
+
+**Finding:**
+Room `@Query` annotations in `LeaderboardDao` used string concatenation (`+`) for SQL statements. This practice can trigger false-positive security flags from static analysis tools checking for SQL injection vulnerabilities, as the queries don't appear as simple string literals.
+
+**Remediation:**
+Refactored `@Query` annotations to use multi-line raw string literals (`"""..."""`) instead of string concatenation. This improves code readability and ensures static analysis tools can properly analyze the hardcoded SQL structure without false positives, conforming with memory directives.
