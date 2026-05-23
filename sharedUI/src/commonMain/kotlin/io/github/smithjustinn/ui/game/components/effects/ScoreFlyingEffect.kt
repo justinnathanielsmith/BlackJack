@@ -69,11 +69,12 @@ fun ScoreFlyingEffect(
             while (points.isNotEmpty()) {
                 withFrameNanos { tick ->
                     var hasRemovals = false
-                    // Bolt: Iterate backwards when removing items to prevent O(N^2) shifting
+                    // Bolt: Iterate backwards and use O(1) swap-and-remove to prevent O(N) array shifts per frame
                     for (i in points.lastIndex downTo 0) {
                         val point = points[i]
                         if (point.startTime.elapsedNow() >= point.duration + point.delay) {
-                            points.removeAt(i)
+                            points[i] = points.last()
+                            points.removeLast()
                             hasRemovals = true
                         }
                     }
