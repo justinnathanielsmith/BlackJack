@@ -184,3 +184,14 @@ Deep links allowing custom seeds must strictly validate that the seed is non-neg
 
 **Remediation:**
 1. A `require(seed >= 0)` constraint was added to `GameArgs`.
+
+## 2024-05-30 - [Data Leakage and Swallowing CancellationException in UseCases]
+
+**Learning:** When handling exceptions within Kotlin Coroutines (e.g., in UseCases), using `runCatching` on blocks that execute suspend functions is dangerous because it catches and swallows `kotlin.coroutines.cancellation.CancellationException`, which breaks structured concurrency. Additionally, passing exception objects directly to Kermit loggers (e.g., `logger.e(e) { "Message" }`) can inadvertently leak sensitive data (PII or secrets) into production logs if the exception contains such information in its message or stack trace.
+
+**Component:** `shared/core` / UseCases (`SaveGameStateUseCase`, `ClearSavedGameUseCase`, `SaveGameResultUseCase`)
+
+**Action:**
+1. Replaced `runCatching` blocks with standard `try-catch` blocks.
+2. Explicitly caught and re-threw `CancellationException`.
+3. Handled other exceptions securely by logging the error message using only the lambda block without capturing the exception object (e.g., `logger.e { "Message" }`).

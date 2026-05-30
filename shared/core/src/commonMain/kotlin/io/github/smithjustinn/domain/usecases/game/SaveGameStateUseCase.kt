@@ -4,6 +4,7 @@ import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.Inject
 import io.github.smithjustinn.domain.models.MemoryGameState
 import io.github.smithjustinn.domain.repositories.GameStateRepository
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * Usecase to save the current game state.
@@ -17,9 +18,13 @@ open class SaveGameStateUseCase(
         state: MemoryGameState,
         elapsedTimeSeconds: Long,
     ): Result<Unit> =
-        runCatching {
+        try {
             gameStateRepository.saveGameState(state, elapsedTimeSeconds)
-        }.onFailure { e ->
-            logger.e(e) { "Failed to save game state via use case" }
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logger.e { "Failed to save game state via use case" }
+            Result.failure(e)
         }
 }
