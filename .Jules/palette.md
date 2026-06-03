@@ -24,3 +24,6 @@
 
 ### Redundant Labels
 - **Clearing Semantics**: When a custom component (like `PokerChip`) already includes all necessary information in its `contentDescription` (e.g., "6 pairs, Easy"), redundant text labels below it should be hidden from accessibility services using `Modifier.clearAndSetSemantics { }` to prevent double announcement and confusion during navigation.
+## 2026-05-18 - Memory Match UX Review
+**Learning:** Applying `Modifier.pointerHoverIcon(PointerIcon.Hand)` centrally via `pokerClickable` provides crucial desktop UX fidelity without polluting mobile composable code.
+**Action:** Always ensure custom actionable UI elements, especially multiplatform ones built with basic `Box` or `Canvas`, explicitly define pointer cursors and semantic touch target sizes (e.g., `minimumInteractiveComponentSize()`) for cross-platform polish.
