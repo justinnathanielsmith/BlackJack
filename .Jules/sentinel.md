@@ -184,3 +184,15 @@ Deep links allowing custom seeds must strictly validate that the seed is non-neg
 
 **Remediation:**
 1. A `require(seed >= 0)` constraint was added to `GameArgs`.
+
+## 2026-02-18 - [Data Leakage via Exception Logging]
+**Type:** Data Leakage
+**Severity:** MEDIUM
+**Component:** `shared/core`, `shared/data`, `sharedUI`
+
+**Finding:**
+Kermit loggers were receiving exception objects directly via `logger.e(e) { "Message" }`. This pattern could unintentionally leak sensitive Personally Identifiable Information (PII) or internal state variables if the exception's message or stack trace contained them, exposing this data in production logs.
+
+**Remediation:**
+1. Replaced all instances of `logger.e(e) {` with `logger.e {` across the codebase, utilizing Kermit's lambda block for secure logging without capturing the exception.
+2. Updated the core logging rules (`.agent/rules/core-logging.md`) to instruct future agents to strictly use `logger.e { ... }` instead of `logger.e(e) { ... }`.
