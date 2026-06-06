@@ -39,16 +39,19 @@ private fun handleGameEvent(
     hapticsService: HapticsService,
     onTheNuts: () -> Unit,
 ) {
+    handleAudioEvent(event, audioService, onTheNuts)
+    handleHapticEvent(event, hapticsService)
+}
+
+private fun handleAudioEvent(
+    event: GameUiEvent,
+    audioService: AudioService,
+    onTheNuts: () -> Unit,
+) {
     when (event) {
         GameUiEvent.PlayFlip -> audioService.playEffect(AudioService.SoundEffect.FLIP)
-        GameUiEvent.PlayMatch -> {
-            audioService.playEffect(AudioService.SoundEffect.MATCH)
-            hapticsService.vibrateMatch()
-        }
-        GameUiEvent.PlayMismatch -> {
-            audioService.playEffect(AudioService.SoundEffect.MISMATCH)
-            hapticsService.vibrateMismatch()
-        }
+        GameUiEvent.PlayMatch -> audioService.playEffect(AudioService.SoundEffect.MATCH)
+        GameUiEvent.PlayMismatch -> audioService.playEffect(AudioService.SoundEffect.MISMATCH)
         GameUiEvent.PlayTheNuts -> {
             audioService.playEffect(AudioService.SoundEffect.THE_NUTS)
             onTheNuts()
@@ -63,10 +66,20 @@ private fun handleGameEvent(
         }
         GameUiEvent.PlayHighScore -> audioService.playEffect(AudioService.SoundEffect.HIGH_SCORE)
         GameUiEvent.PlayDeal -> audioService.playEffect(AudioService.SoundEffect.DEAL)
-        GameUiEvent.VibrateMatch -> hapticsService.vibrateMatch()
-        GameUiEvent.VibrateMismatch -> hapticsService.vibrateMismatch()
+        else -> {} // Handled by haptics
+    }
+}
+
+private fun handleHapticEvent(
+    event: GameUiEvent,
+    hapticsService: HapticsService,
+) {
+    when (event) {
+        GameUiEvent.PlayMatch, GameUiEvent.VibrateMatch -> hapticsService.vibrateMatch()
+        GameUiEvent.PlayMismatch, GameUiEvent.VibrateMismatch -> hapticsService.vibrateMismatch()
         GameUiEvent.VibrateTick -> hapticsService.vibrateTick()
         GameUiEvent.VibrateWarning -> hapticsService.vibrateWarning()
         GameUiEvent.VibrateHeat -> hapticsService.vibrateHeat()
+        else -> {} // Handled by audio
     }
 }

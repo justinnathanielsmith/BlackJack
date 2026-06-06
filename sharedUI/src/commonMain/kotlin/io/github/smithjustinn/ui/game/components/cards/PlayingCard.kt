@@ -75,7 +75,6 @@ import org.jetbrains.compose.resources.stringResource
 // Animation durations (milliseconds)
 private const val SHAKE_ANIMATION_DURATION_MS = 50
 private const val GLOW_ANIMATION_DURATION_MS = 1000
-private const val FLIP_DURATION_MS = 400
 
 // Animation values
 private const val SHAKE_OFFSET_PX = 10f
@@ -274,7 +273,6 @@ private const val MATCHED_SCALE = 0.4f
 private const val PULSE_SCALE = 1.15f
 private const val PRESSED_SCALE = 0.95f
 private const val DEFAULT_SCALE = 1f
-private const val FLIP_POP_SCALE = 1.1f
 private const val MUCK_DURATION_MS = 600
 private const val ELEVATION_RECENTLY_MATCHED = 12
 private const val ELEVATION_MATCHED = 0
@@ -314,7 +312,7 @@ private fun rememberCardTransform(targetState: AnimationTargetState): Pair<State
                 when {
                     targetState.isMatched -> MATCHED_SCALE
                     targetState.isPressed && !targetState.isFaceUp -> PRESSED_SCALE
-                    targetState.isRecentlyMatched || (targetState.isHovered && !targetState.isFaceUp) -> PULSE_SCALE
+                    targetState.isRecentlyMatched || targetState.isHovered && !targetState.isFaceUp -> PULSE_SCALE
                     else -> DEFAULT_SCALE
                 },
             animationSpec =

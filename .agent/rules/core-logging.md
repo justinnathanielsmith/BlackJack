@@ -27,6 +27,6 @@ Ensure the `Logger` is available in your component or use case (typically passed
 - **DO USE:**
   ```kotlin
   // In a component/class that has a logger property
-  logger.e(e) { "Error processing deep link: $url" } 
+  logger.e { "Error processing deep link: $url" }
   logger.i { "Configuration loaded successfully." }
   ```
