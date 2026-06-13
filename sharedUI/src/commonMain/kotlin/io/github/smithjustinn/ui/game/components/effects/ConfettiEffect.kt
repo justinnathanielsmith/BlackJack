@@ -97,7 +97,9 @@ fun ConfettiEffect(
                     val p = particles[i]
                     p.update()
                     if (p.alpha <= 0) {
-                        particles.removeAt(i)
+                        // Bolt: O(1) swap-and-remove pattern to avoid O(N) shift per element
+                        particles[i] = particles.last()
+                        particles.removeLast()
                     }
                 }
             }
