@@ -17,13 +17,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -59,7 +59,7 @@ private fun MutatorBadge(
     compact: Boolean,
 ) {
     val config = getMutatorConfig(mutator)
-    val alpha by rememberPulsingAlpha()
+    val alphaState = rememberPulsingAlpha()
 
     Row(
         modifier =
@@ -84,19 +84,20 @@ private fun MutatorBadge(
         Icon(
             imageVector = config.icon,
             contentDescription = null,
-            tint = config.color.copy(alpha = alpha),
-            modifier = Modifier.size(if (compact) 16.dp else 20.dp),
+            tint = config.color,
+            modifier = Modifier.graphicsLayer { alpha = alphaState.value }.size(if (compact) 16.dp else 20.dp),
         )
 
         Text(
             text = stringResource(config.labelRes),
+            modifier = Modifier.graphicsLayer { alpha = alphaState.value },
             style =
                 PokerTheme.typography.labelSmall.copy(
                     fontSize = if (compact) 10.sp else 12.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.5.sp,
                 ),
-            color = Color.White.copy(alpha = alpha),
+            color = Color.White,
         )
     }
 }

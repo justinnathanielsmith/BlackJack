@@ -18,12 +18,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -37,16 +36,17 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun NewHighScoreSnackbar(modifier: Modifier = Modifier) {
     val infiniteTransition = rememberInfiniteTransition(label = "HighScorePulse")
-    val scale by infiniteTransition.animateFloat(
-        initialValue = 1f,
-        targetValue = 1.05f,
-        animationSpec =
-            infiniteRepeatable(
-                animation = tween(durationMillis = 800, easing = FastOutSlowInEasing),
-                repeatMode = RepeatMode.Reverse,
-            ),
-        label = "Scale",
-    )
+    val scaleState =
+        infiniteTransition.animateFloat(
+            initialValue = 1f,
+            targetValue = 1.05f,
+            animationSpec =
+                infiniteRepeatable(
+                    animation = tween(durationMillis = 800, easing = FastOutSlowInEasing),
+                    repeatMode = RepeatMode.Reverse,
+                ),
+            label = "Scale",
+        )
 
     Card(
         shape = RoundedCornerShape(12.dp),
@@ -58,8 +58,10 @@ fun NewHighScoreSnackbar(modifier: Modifier = Modifier) {
         elevation = CardDefaults.cardElevation(defaultElevation = 16.dp),
         modifier =
             modifier
-                .scale(scale)
-                .border(
+                .graphicsLayer {
+                    scaleX = scaleState.value
+                    scaleY = scaleState.value
+                }.border(
                     width = 2.dp,
                     brush =
                         Brush.linearGradient(
