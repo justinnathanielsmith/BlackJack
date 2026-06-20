@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
@@ -29,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import io.github.smithjustinn.domain.models.CardBackTheme
@@ -159,33 +159,45 @@ internal fun CardBack(
 @Composable
 internal fun ShimmerEffect() {
     val infiniteTransition = rememberInfiniteTransition()
-    val translateAnim by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = SHIMMER_TRANSLATE_TARGET,
-        animationSpec =
-            infiniteRepeatable(
-                animation = tween(SHIMMER_ANIMATION_DURATION_MS, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart,
-            ),
-    )
-
-    val brush =
-        Brush.linearGradient(
-            colors =
-                listOf(
-                    Color.White.copy(alpha = 0.0f),
-                    ModernGold.copy(alpha = MEDIUM_ALPHA),
-                    Color.White.copy(alpha = 0.0f),
+    val translateAnimState =
+        infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = SHIMMER_TRANSLATE_TARGET,
+            animationSpec =
+                infiniteRepeatable(
+                    animation = tween(SHIMMER_ANIMATION_DURATION_MS, easing = LinearEasing),
+                    repeatMode = RepeatMode.Restart,
                 ),
-            start = Offset(translateAnim - SHIMMER_OFFSET, translateAnim - SHIMMER_OFFSET),
-            end = Offset(translateAnim, translateAnim),
         )
 
-    Box(
+    Spacer(
         modifier =
             Modifier
                 .fillMaxSize()
-                .background(brush),
+                .drawWithCache {
+                    val brush =
+                        Brush.linearGradient(
+                            colors =
+                                listOf(
+                                    Color.White.copy(alpha = 0.0f),
+                                    ModernGold.copy(alpha = MEDIUM_ALPHA),
+                                    Color.White.copy(alpha = 0.0f),
+                                ),
+                            start = Offset(-SHIMMER_OFFSET, -SHIMMER_OFFSET),
+                            end = Offset(0f, 0f),
+                        )
+
+                    onDrawBehind {
+                        val translateAnim = translateAnimState.value
+                        translate(left = translateAnim, top = translateAnim) {
+                            drawRect(
+                                brush = brush,
+                                topLeft = Offset(-SHIMMER_OFFSET, -SHIMMER_OFFSET),
+                                size = Size(size.width + SHIMMER_OFFSET, size.height + SHIMMER_OFFSET),
+                            )
+                        }
+                    }
+                },
     )
 }
 

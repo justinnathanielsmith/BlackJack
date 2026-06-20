@@ -53,3 +53,11 @@
 ## 2026-10-30 - Collection Iteration Overhead in Frame Loops
 **Learning:** Using `filter` or other higher-order collection functions on an immutable `List` inside a `withFrameNanos` loop forces the creation of a new `ArrayList` object on every single 60fps frame, causing severe Garbage Collection (GC) churn.
 **Action:** For collection data strictly localized to continuous animation loops, replace `immutableList` + `filter` with a standard `ArrayList` and iterate backwards (`for (i in list.lastIndex downTo 0)`) to mutate and remove expired items in-place without triggering O(N^2) element shifting or allocating memory per frame.
+
+## 2024-11-04 - Deferring Modifier State Reads
+**Learning:** Passing `State<Float>` values unpacked via `by` (like `val scale by infiniteTransition.animateFloat`) directly into composition modifiers (like `Modifier.scale(scale)`) triggers a full recomposition of that UI node on every animation frame.
+**Action:** Always maintain the `State` object wrapper and read `.value` exclusively within deferred modifier blocks like `Modifier.graphicsLayer { scaleX = state.value }` or `Modifier.drawWithCache { onDrawBehind { translate(state.value) } }` to bypass the composition phase entirely.
+
+## 2024-11-04 - Immutable Size Operations
+**Learning:** In Compose, `Size` is a value class, not a standard data class, meaning `size.copy()` does not exist and will cause compilation failures.
+**Action:** When updating a `Size` object inside drawing operations, create a new instance via the constructor `Size(width, height)` rather than attempting to mutate or copy an existing one.
