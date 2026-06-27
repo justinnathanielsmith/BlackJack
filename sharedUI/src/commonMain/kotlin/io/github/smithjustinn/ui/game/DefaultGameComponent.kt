@@ -161,7 +161,7 @@ class DefaultGameComponent(
             try {
                 getString(Res.string.ad_unit_id)
             } catch (e: Exception) {
-                appGraph.logger.w(e) { "Failed to load ad unit ID" }
+                appGraph.logger.w { "Failed to load ad unit ID" }
                 return
             }
         appGraph.adService.loadRewardedAd(adUnitId)
@@ -214,7 +214,7 @@ class DefaultGameComponent(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                appGraph.logger.e(e) { "Error starting game" }
+                appGraph.logger.e { "Error starting game" }
             }
         }
     }

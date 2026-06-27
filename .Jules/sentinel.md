@@ -184,3 +184,15 @@ Deep links allowing custom seeds must strictly validate that the seed is non-neg
 
 **Remediation:**
 1. A `require(seed >= 0)` constraint was added to `GameArgs`.
+
+## 2026-06-27 - [Data Leakage via Exception Logging]
+**Vulnerability:** Sensitive Data Leakage
+**Severity:** HIGH
+**Component:** `sharedUI`, `shared/core`, `shared/data`
+
+**Finding:**
+Numerous files were passing the `Exception` or `Throwable` object directly to `logger.e(e)`, `logger.w(e)`, or `logger.d(e)`. This can inadvertently log sensitive information like PII, authentication tokens, or internal state that might be contained within the exception message or stack trace, leading to data leakage in production environments.
+
+**Remediation:**
+1. Replaced all occurrences of `logger.e(e) { ... }` (and similar calls) with `logger.e { ... }` to decouple the log message from the raw exception object.
+2. Updated the `.agent/rules/core-logging.md` to reflect this secure logging practice as a standard.
