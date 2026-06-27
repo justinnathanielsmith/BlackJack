@@ -53,3 +53,7 @@
 ## 2026-10-30 - Collection Iteration Overhead in Frame Loops
 **Learning:** Using `filter` or other higher-order collection functions on an immutable `List` inside a `withFrameNanos` loop forces the creation of a new `ArrayList` object on every single 60fps frame, causing severe Garbage Collection (GC) churn.
 **Action:** For collection data strictly localized to continuous animation loops, replace `immutableList` + `filter` with a standard `ArrayList` and iterate backwards (`for (i in list.lastIndex downTo 0)`) to mutate and remove expired items in-place without triggering O(N^2) element shifting or allocating memory per frame.
+
+## 2026-10-31 - Array Shifts in Animation Loops
+**Learning:** Using `removeAt(i)` on an `ArrayList` inside a high-frequency animation loop (like `withFrameNanos`) causes O(N) array shifts per removal. Even when iterating backwards, this can lead to O(N^2) worst-case performance if multiple elements are removed.
+**Action:** For performance optimization in Jetpack Compose high-frequency animation loops, use an O(1) swap-and-remove pattern (e.g., `list[i] = list.last(); list.removeLast()`) instead of `removeAt(i)` when iterating backwards to avoid O(N) array shifts per frame.
