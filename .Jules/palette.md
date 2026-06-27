@@ -24,3 +24,23 @@
 
 ### Redundant Labels
 - **Clearing Semantics**: When a custom component (like `PokerChip`) already includes all necessary information in its `contentDescription` (e.g., "6 pairs, Easy"), redundant text labels below it should be hidden from accessibility services using `Modifier.clearAndSetSemantics { }` to prevent double announcement and confusion during navigation.
+
+## Accessibility Note on Custom Tap Targets
+
+When building custom components (such as interactive `Surface` elements wrapping custom icons using `Modifier.pokerClickable`) in Compose Multiplatform, applying strict size bounds (like `Modifier.size(40.dp)`) can compromise mobile accessibility.
+
+**Critical UX Learning:**
+To ensure a minimum 48dp tap target without artificially inflating the visual size or wrapping the element in an `IconButton` (which might conflict with custom tap behaviors), apply `Modifier.minimumInteractiveComponentSize()` *before* `.size(...)`.
+
+```kotlin
+Surface(
+    modifier = modifier
+        .minimumInteractiveComponentSize()
+        .size(if (compact) 40.dp else 48.dp)
+        .pokerClickable { /* action */ }
+) {
+    // Custom icon content
+}
+```
+
+This expands the touch bounding box for screen readers and touch interactions while maintaining the intended visual design.
