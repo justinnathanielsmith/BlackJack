@@ -93,31 +93,24 @@ fun StartContent(
                 component.onDifficultySelected(level)
             },
             onModeSelected = { mode ->
-                audioService.playEffect(AudioService.SoundEffect.CLICK)
                 component.onModeSelected(mode)
             },
             onStartGame = {
-                audioService.playEffect(AudioService.SoundEffect.CLICK)
                 component.onStartGame()
             },
             onResumeGame = {
-                audioService.playEffect(AudioService.SoundEffect.CLICK)
                 component.onResumeGame()
             },
             onSettingsClick = {
-                audioService.playEffect(AudioService.SoundEffect.CLICK)
                 component.onSettingsClick()
             },
             onStatsClick = {
-                audioService.playEffect(AudioService.SoundEffect.CLICK)
                 component.onStatsClick()
             },
             onShopClick = {
-                audioService.playEffect(AudioService.SoundEffect.CLICK)
                 component.onShopClick()
             },
             onDebugClick = {
-                audioService.playEffect(AudioService.SoundEffect.CLICK)
                 component.onDebugClick()
             },
             modifier = Modifier.fillMaxSize(),
