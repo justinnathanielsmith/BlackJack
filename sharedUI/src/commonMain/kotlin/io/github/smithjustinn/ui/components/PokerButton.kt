@@ -41,6 +41,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.github.smithjustinn.services.AudioService
 import io.github.smithjustinn.services.HapticFeedbackType
 import io.github.smithjustinn.theme.PokerTheme
 import io.github.smithjustinn.ui.extensions.pokerClickable
@@ -69,6 +70,7 @@ fun PokerButton(
     isPulsing: Boolean = false,
     applyGlimmer: Boolean = false,
     contentDescription: String? = null,
+    soundEffect: AudioService.SoundEffect? = AudioService.SoundEffect.CLICK,
 ) {
     val infiniteTransition = rememberInfiniteTransition(label = "pokerButtonPulse")
     val pulseScaleState =
@@ -114,6 +116,7 @@ fun PokerButton(
                     onClick = onClick,
                     role = Role.Button,
                     hapticType = if (isPrimary) HapticFeedbackType.HEAVY else HapticFeedbackType.LIGHT,
+                    soundEffect = soundEffect,
                 ).semantics {
                     contentDescription?.let { this.contentDescription = it }
                 }.padding(horizontal = PokerTheme.spacing.medium),

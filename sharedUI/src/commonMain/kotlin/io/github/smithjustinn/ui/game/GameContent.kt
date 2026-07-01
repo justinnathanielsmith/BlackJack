@@ -210,7 +210,6 @@ private fun GameTopBarContent(
     val onBackClick =
         remember(component, audioService) {
             {
-                audioService.playEffect(AudioService.SoundEffect.CLICK)
                 component.onBack()
             }
         }
@@ -218,7 +217,6 @@ private fun GameTopBarContent(
     val onRestartClick =
         remember(component, audioService) {
             {
-                audioService.playEffect(AudioService.SoundEffect.CLICK)
                 component.onRestart()
                 audioService.startMusic()
             }
@@ -227,7 +225,6 @@ private fun GameTopBarContent(
     val onMuteClick =
         remember(component, audioService) {
             {
-                audioService.playEffect(AudioService.SoundEffect.CLICK)
                 component.onToggleAudio()
             }
         }
@@ -420,12 +417,9 @@ private fun BoxScope.GameHUD(
 
 @Composable
 private fun BoxScope.DoubleDownButton(onDoubleDown: () -> Unit) {
-    val audioService = LocalAppGraph.current.audioService
-
     PokerButton(
         text = stringResource(Res.string.game_double_or_nothing),
         onClick = {
-            audioService.playEffect(AudioService.SoundEffect.CLICK)
             onDoubleDown()
         },
         containerColor = PokerTheme.colors.tacticalRed,
