@@ -139,7 +139,8 @@ fun CardFountainOverlay(
                 // Shuffle and take a subset to keep performance smooth but visual impact high
                 cards.shuffled().take(MAX_CELEBRATION_CARDS).forEachIndexed { index, card ->
                     // Aim upwards with a slight spread
-                    val angleDeg = Random.nextFloat() * ANGLE_SPREAD - ANGLE_OFFSET // Range approx -130 to -50 degrees
+                    // Range approx -130 to -50 degrees
+                    val angleDeg = Random.nextFloat() * ANGLE_SPREAD - ANGLE_OFFSET
                     val radians = angleDeg * DEGREES_TO_RADIANS
                     val speed = MIN_SPEED + Random.nextFloat() * SPEED_VARIATION
 
@@ -180,7 +181,8 @@ private fun PhysicsEngine(
                 withFrameNanos { frameTime ->
                     if (startTimeNanos == 0L) startTimeNanos = frameTime
                     val elapsedSeconds = (frameTime - startTimeNanos) / NANOS_PER_SECOND
-                    // Bolt: Use index-based loop instead of forEach to avoid Iterator allocation inside withFrameNanos loop
+                    // Bolt: Use index-based loop instead of forEach to avoid Iterator
+                    // allocation inside withFrameNanos loop
                     for (i in 0 until celebrationCards.size) {
                         celebrationCards[i].update(GRAVITY, FRICTION, elapsedSeconds, heightPx)
                     }

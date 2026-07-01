@@ -40,6 +40,31 @@ private fun handleGameEvent(
     onTheNuts: () -> Unit,
 ) {
     when (event) {
+        GameUiEvent.PlayFlip,
+        GameUiEvent.PlayMatch,
+        GameUiEvent.PlayMismatch,
+        GameUiEvent.PlayTheNuts,
+        GameUiEvent.PlayWin,
+        GameUiEvent.PlayLose,
+        GameUiEvent.PlayHighScore,
+        GameUiEvent.PlayDeal,
+        -> handlePlayEvent(event, audioService, hapticsService, onTheNuts)
+        GameUiEvent.VibrateMatch,
+        GameUiEvent.VibrateMismatch,
+        GameUiEvent.VibrateTick,
+        GameUiEvent.VibrateWarning,
+        GameUiEvent.VibrateHeat,
+        -> handleVibrateEvent(event, hapticsService)
+    }
+}
+
+private fun handlePlayEvent(
+    event: GameUiEvent,
+    audioService: AudioService,
+    hapticsService: HapticsService,
+    onTheNuts: () -> Unit,
+) {
+    when (event) {
         GameUiEvent.PlayFlip -> audioService.playEffect(AudioService.SoundEffect.FLIP)
         GameUiEvent.PlayMatch -> {
             audioService.playEffect(AudioService.SoundEffect.MATCH)
@@ -63,10 +88,20 @@ private fun handleGameEvent(
         }
         GameUiEvent.PlayHighScore -> audioService.playEffect(AudioService.SoundEffect.HIGH_SCORE)
         GameUiEvent.PlayDeal -> audioService.playEffect(AudioService.SoundEffect.DEAL)
+        else -> Unit
+    }
+}
+
+private fun handleVibrateEvent(
+    event: GameUiEvent,
+    hapticsService: HapticsService,
+) {
+    when (event) {
         GameUiEvent.VibrateMatch -> hapticsService.vibrateMatch()
         GameUiEvent.VibrateMismatch -> hapticsService.vibrateMismatch()
         GameUiEvent.VibrateTick -> hapticsService.vibrateTick()
         GameUiEvent.VibrateWarning -> hapticsService.vibrateWarning()
         GameUiEvent.VibrateHeat -> hapticsService.vibrateHeat()
+        else -> Unit
     }
 }
