@@ -53,3 +53,7 @@
 ## 2026-10-30 - Collection Iteration Overhead in Frame Loops
 **Learning:** Using `filter` or other higher-order collection functions on an immutable `List` inside a `withFrameNanos` loop forces the creation of a new `ArrayList` object on every single 60fps frame, causing severe Garbage Collection (GC) churn.
 **Action:** For collection data strictly localized to continuous animation loops, replace `immutableList` + `filter` with a standard `ArrayList` and iterate backwards (`for (i in list.lastIndex downTo 0)`) to mutate and remove expired items in-place without triggering O(N^2) element shifting or allocating memory per frame.
+
+## 2024-10-31 - O(1) Swap-and-Remove in High-Frequency Loops
+**Learning:** In high-frequency animation loops (like `withFrameNanos`), removing items from an `ArrayList` using `removeAt(i)` causes an O(N) shift of all subsequent elements, which can lead to performance degradation.
+**Action:** When iterating backwards and element order does not matter, use an O(1) swap-and-remove pattern (`list[i] = list.last(); list.removeLast()`) to avoid the O(N) array shift.
