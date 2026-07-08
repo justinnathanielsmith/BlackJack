@@ -41,26 +41,11 @@ private fun handleGameEvent(
 ) {
     when (event) {
         GameUiEvent.PlayFlip -> audioService.playEffect(AudioService.SoundEffect.FLIP)
-        GameUiEvent.PlayMatch -> {
-            audioService.playEffect(AudioService.SoundEffect.MATCH)
-            hapticsService.vibrateMatch()
-        }
-        GameUiEvent.PlayMismatch -> {
-            audioService.playEffect(AudioService.SoundEffect.MISMATCH)
-            hapticsService.vibrateMismatch()
-        }
-        GameUiEvent.PlayTheNuts -> {
-            audioService.playEffect(AudioService.SoundEffect.THE_NUTS)
-            onTheNuts()
-        }
-        GameUiEvent.PlayWin -> {
-            audioService.stopMusic()
-            audioService.playEffect(AudioService.SoundEffect.WIN)
-        }
-        GameUiEvent.PlayLose -> {
-            audioService.stopMusic()
-            audioService.playEffect(AudioService.SoundEffect.LOSE)
-        }
+        GameUiEvent.PlayMatch -> playMatch(audioService, hapticsService)
+        GameUiEvent.PlayMismatch -> playMismatch(audioService, hapticsService)
+        GameUiEvent.PlayTheNuts -> playTheNuts(audioService, onTheNuts)
+        GameUiEvent.PlayWin -> playWin(audioService)
+        GameUiEvent.PlayLose -> playLose(audioService)
         GameUiEvent.PlayHighScore -> audioService.playEffect(AudioService.SoundEffect.HIGH_SCORE)
         GameUiEvent.PlayDeal -> audioService.playEffect(AudioService.SoundEffect.DEAL)
         GameUiEvent.VibrateMatch -> hapticsService.vibrateMatch()
@@ -69,4 +54,38 @@ private fun handleGameEvent(
         GameUiEvent.VibrateWarning -> hapticsService.vibrateWarning()
         GameUiEvent.VibrateHeat -> hapticsService.vibrateHeat()
     }
+}
+
+private fun playMatch(
+    audioService: AudioService,
+    hapticsService: HapticsService,
+) {
+    audioService.playEffect(AudioService.SoundEffect.MATCH)
+    hapticsService.vibrateMatch()
+}
+
+private fun playMismatch(
+    audioService: AudioService,
+    hapticsService: HapticsService,
+) {
+    audioService.playEffect(AudioService.SoundEffect.MISMATCH)
+    hapticsService.vibrateMismatch()
+}
+
+private fun playTheNuts(
+    audioService: AudioService,
+    onTheNuts: () -> Unit,
+) {
+    audioService.playEffect(AudioService.SoundEffect.THE_NUTS)
+    onTheNuts()
+}
+
+private fun playWin(audioService: AudioService) {
+    audioService.stopMusic()
+    audioService.playEffect(AudioService.SoundEffect.WIN)
+}
+
+private fun playLose(audioService: AudioService) {
+    audioService.stopMusic()
+    audioService.playEffect(AudioService.SoundEffect.LOSE)
 }
