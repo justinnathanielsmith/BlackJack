@@ -24,3 +24,9 @@
 
 ### Redundant Labels
 - **Clearing Semantics**: When a custom component (like `PokerChip`) already includes all necessary information in its `contentDescription` (e.g., "6 pairs, Easy"), redundant text labels below it should be hidden from accessibility services using `Modifier.clearAndSetSemantics { }` to prevent double announcement and confusion during navigation.
+
+### Animation
+- **Desktop vs Mobile Distance Animations**: When translating objects off-screen (e.g., mucking cards), fixed-duration `tween` animations can feel sluggish on large desktop screens because the distance is much greater. Use `spring` animations, which naturally adapt their velocity based on the translation distance, ensuring a consistently satisfying speed across all form factors.
+
+### Performance & Polish
+- **Brushes in Modifiers**: When drawing gradients or complex shapes in Compose that don't need to change unless the size changes, use `Modifier.drawWithCache` instead of `drawBehind` or `Canvas`. This avoids recreating the `Brush` objects on every frame during high-frequency animation loops (like alpha pulses), saving allocations and improving performance.
